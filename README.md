@@ -31,33 +31,3 @@ It’s built on Firebase / Google Cloud with modern web tech, authentication, an
 ![Score Entry](docs/scoreentry.png)
 ![Tournament Standings](docs/sportingclaystandings.png)
 ![Scorecard View](docs/scorecardview.png)
-
----
-
-## Architecture
-
-RangeTracker uses a client-heavy architecture with Firebase and a single Cloud Function for email notifications.
-
-```mermaid
-flowchart LR
-  subgraph Client
-    UI[Web App (Shooting Tracker)]
-  end
-
-  subgraph Firebase_GCP[Firebase / GCP]
-    Auth[(Firebase Authentication)]
-    Firestore[(Cloud Firestore)]
-    Storage[(Cloud Storage)]
-    CF[Cloud Function\nsendRegistrationEmail]
-  end
-
-  Email[Email Provider\n(e.g. SendGrid / Gmail API)]
-
-  UI --> Auth
-  UI --> Firestore
-  UI --> Storage
-
-  Firestore -->|onDocumentCreated (users collection)| CF
-  CF -->|Registration email| Email
-
-
